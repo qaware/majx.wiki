@@ -1,68 +1,65 @@
-This **pattern**
-```
+For verifying that a JSON looks exactly as you expect, you provide
+a pattern that looks just like the JSON document.
+
+Suppose your API sends this **actual** JSON
+
+```json
 {
-  "expected" : "to be here"
+  "id": 12,
+  "url": "https://my-cardealer.com/cars/12",
+  "lastUpdated": "2017-12-16T13:08:44+00:00",
+  "brand": "BMW",
+  "color": "red",
+  "engine": {
+    "cylinders": 4,
+    "gearbox": "automatic"
+  },
+  "features": [
+    "air con",
+    "satnav"
+  ]
 }
 ```
 
-is matched by this **actual** JSON
-
-```
+You would test it against this **pattern**:
+```json
 {
-  "expected" : "to be here"
+  "id": 12,
+  "url": "https://my-cardealer.com/cars/12",
+  "lastUpdated": "2017-12-16T13:08:44+00:00",
+  "brand": "BMW",
+  "color": "red",
+  "engine": {
+    "cylinders": 4,
+    "gearbox": "automatic"
+  },
+  "features": [
+    "air con",
+    "satnav"
+  ]
 }
 ```
 
-... but not by this one
-
-```
-{}
-```
-
-The test
+using
 
 ```
 Majx.assertJsonMatches(pattern, actual);
 ```
-results in an ``AssertionError``
+
+This verifies that
+* all attributes and values are present
+* all values have the expected types and contents, e.g. `$.engine.cylinders` must be of type `number` and have value `4`.
+* the array at `$.features` has exactly 2 elements. The ordering of array elements is fixed. E.g. `$.features[1]` must be `satnav` or the test will fail.
+To allow additional entries have a look at [[Partial array matching|Partial-array-matching]].
+* the objects `$` (the root object) and `$.engine` may not have additional properties. To allow additional properties have a look at [[Partial object matching|Partial-object-matching]] 
+
+Note, that the ordering of object properties is not fixed. This means that the test would succeed if the **actual** JSON would
+start like
+
 ```
-Error at location $: Size of object properties does not match.
-Expected properties:       expected
-Actual properties:         (empty)
-Not matched properties:    expected
-Expected: <1>
-     but: was <0>.
-
---------------------------------------------------------------------------------------------
-Actual JSON
---------------------------------------------------------------------------------------------
-{ }
-
---------------------------------------------------------------------------------------------
-Pattern
---------------------------------------------------------------------------------------------
 {
-  "expected" : "to be here"
+    "color": "red",
+    "brand": "BMW",
+    ...
 }
-```
-
-This **actual** JSON does not match either because it has unexpected properties that are not declared
-in the pattern:
-
-```JSON
-{
-  "expected" : "to be here",
-  "i" : "am unexpected"
-}
-```
-Error:
-```
-Error at location $: Size of object properties does not match.
-Expected properties:       expected
-Actual properties:         expected, i
-Not matched properties:    i
-Expected: <1>
-     but: was <2>.
-     
-... (actual and pattern JSONs omitted)
-```
+``` 
