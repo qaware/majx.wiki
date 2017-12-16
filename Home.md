@@ -13,3 +13,5 @@ You provide two JSON documents
 We try to let you express almost all of your expectations in a flexible, readable
 and concise way within the **pattern**. To achieve this, the **pattern** may contain magic
 values, that are treated in a certain way.
+
+A good starting point is [[Matching properties and values exactly|Matching-properties-and-values-exactly]] and then reading on from there.
