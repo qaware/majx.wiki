@@ -1,4 +1,4 @@
-Suppose you would like to verify this **actual** JSON
+Suppose you have this **actual** JSON
 
 ```json
 {
