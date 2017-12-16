@@ -70,11 +70,11 @@ would succeed if the **actual** JSON would start like
 
 # Assertion Error Output
 
-If the **actual** JSON does not match the pattern, e.g. if the property `$.engine.gearbox` has value 
+If the **actual** JSON does not match the pattern, e.g. if the property `$.engine.fuelType` has value 
 `"diesel"` instead of the expected `"gas"` the output looks like:
 
 ```
-java.lang.AssertionError: Error at location $.engine.gearbox: Value does not match
+java.lang.AssertionError: Error at location $.engine.fuelType: Value does not match
 Expected: is "gas"
      but: was "diesel".
 
