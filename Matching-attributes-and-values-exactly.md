@@ -50,7 +50,8 @@ This verifies that
 * all attributes and values are present
     * the objects `$` (the root object) and `$.engine` may not have additional properties. To allow additional 
     properties have a look at [[Partial object matching|Partial-object-matching]].
-    * the array at `$.features` must have 2 elements. The ordering of array elements is fixed. E.g. `$.features[1]` must be `satnav` or the test will fail.
+    * the array at `$.features` must have exactly 2 elements. The ordering of array elements is fixed. 
+    E.g. `$.features[1]` must be `satnav` or the test will fail.
     To allow additional entries have a look at [[Partial array matching|Partial-array-matching]].
 * all values have the expected types and contents
     * e.g. `$.engine.cylinders` must be of type `number` and have value `4`. If you just want to make sure that the property 
