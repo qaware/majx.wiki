@@ -1,4 +1,4 @@
-For verifying that a JSON looks exactly as you expect, you provide
+^^For verifying that a JSON looks exactly as you expect, you provide
 a pattern that looks just like the JSON document.
 
 Suppose you would like to verify this **actual** JSON
@@ -12,7 +12,7 @@ Suppose you would like to verify this **actual** JSON
   "color": "red",
   "engine": {
     "cylinders": 4,
-    "gearbox": "automatic"
+    "fuelType": "gas"
   },
   "features": [
     "air con",
@@ -31,7 +31,7 @@ You would test it against this **pattern**:
   "color": "red",
   "engine": {
     "cylinders": 4,
-    "gearbox": "automatic"
+    "fuelType": "gas"
   },
   "features": [
     "air con",
@@ -71,12 +71,12 @@ would succeed if the **actual** JSON would start like
 # Assertion Error Output
 
 If the **actual** JSON does not match the pattern, e.g. if the property `$.engine.gearbox` has value 
-`"manual"` instead of the expected `"automatic"` the output looks like:
+`"diesel"` instead of the expected `"gas"` the output looks like:
 
 ```
 java.lang.AssertionError: Error at location $.engine.gearbox: Value does not match
-Expected: is "automatic"
-     but: was "manual".
+Expected: is "gas"
+     but: was "diesel".
 
 --------------------------------------------------------------------------------------------
 Actual JSON
@@ -89,7 +89,7 @@ Actual JSON
   "color" : "red",
   "engine" : {
     "cylinders" : 4,
-    "gearbox" : "manual"
+    "fuelType" : "diesel"
   },
   "features" : [ "air con", "satnav" ]
 }
@@ -105,7 +105,7 @@ Pattern
   "color" : "red",
   "engine" : {
     "cylinders" : 4,
-    "gearbox" : "automatic"
+    "fuelType" : "gas"
   },
   "features" : [ "air con", "satnav" ]
 }

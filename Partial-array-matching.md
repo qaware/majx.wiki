@@ -9,7 +9,7 @@ Suppose you have this **actual** JSON
   "color": "red",
   "engine": {
     "cylinders": 4,
-    "gearbox": "automatic"
+    "fuelType": "gas"
   },
   "features": [
     "air con",
@@ -30,7 +30,7 @@ If you tested the JSON against this **pattern**:
   "color": "red",
   "engine": {
     "cylinders": 4,
-    "gearbox": "automatic"
+    "fuelType": "gas"
   },
   "features": [
     "air con"
@@ -53,7 +53,7 @@ in the array in your **pattern** JSON like this:
   "color": "red",
   "engine": {
     "cylinders": 4,
-    "gearbox": "automatic"
+    "fuelType": "gas"
   },
   "features": [
     "air con",
@@ -74,7 +74,7 @@ at all you can use this **pattern**:
   "color": "red",
   "engine": {
     "cylinders": 4,
-    "gearbox": "automatic"
+    "fuelType": "gas"
   },
   "features": [
     "..."
@@ -96,7 +96,7 @@ since array ordering is fixed. This **actual** JSON would not match the pattern 
   "color": "red",
   "engine": {
     "cylinders": 4,
-    "gearbox": "automatic"
+    "fuelType": "gas"
   },
   "features": [
     "satnav",
@@ -122,7 +122,7 @@ Actual JSON
   "color" : "red",
   "engine" : {
     "cylinders" : 4,
-    "gearbox" : "automatic"
+    "fuelType" : "gas"
   },
   "features" : [ "satnav", "air con" ]
 }
@@ -138,7 +138,7 @@ Pattern
   "color" : "red",
   "engine" : {
     "cylinders" : 4,
-    "gearbox" : "automatic"
+    "fuelType" : "gas"
   },
   "features" : [ "air con", "..." ]
 }
