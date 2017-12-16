@@ -1,7 +1,7 @@
 For verifying that a JSON looks exactly as you expect, you provide
 a pattern that looks just like the JSON document.
 
-Suppose your API sends this **actual** JSON
+Suppose you would like to verify this **actual** JSON
 
 ```json
 {
@@ -46,7 +46,7 @@ using
 Majx.assertJsonMatches(pattern, actual);
 ```
 
-This verifies that
+Majx verifies that
 * all attributes and values are present
     * the objects `$` (the root object) and `$.engine` may not have additional properties. To allow additional 
     properties have a look at [[Partial object matching|Partial-object-matching]].
