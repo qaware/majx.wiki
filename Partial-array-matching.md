@@ -61,7 +61,7 @@ in the array in your **pattern** JSON like this:
   ]
 }
 ```
-
+# Fixed Array Ordering
 Please note that the test fails if the `"air con"` element is not the first array element in the **actual** JSON 
 since array ordering is fixed. This **actual** JSON would not match the pattern and cause an `AssertionError`:
 
@@ -121,3 +121,4 @@ Pattern
   "features" : [ "air con", "..." ]
 }
 ```
+Random array ordering is not supported at the moment.
