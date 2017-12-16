@@ -18,7 +18,7 @@ Suppose you would like to verify this **actual** JSON
 }
 ```
 
-and you just want to make sure that the car has the feature `air con` (in the `$.features` array). 
+and you just want to make sure that the car has the feature `"air con"` (in the `$.features` array). 
 If you tested this JSON against this **pattern**:
 
 ```json
