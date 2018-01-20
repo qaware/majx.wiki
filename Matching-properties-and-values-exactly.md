@@ -1,5 +1,5 @@
-For verifying that a JSON looks exactly as you expect, you provide
-a pattern that looks just like the JSON document.
+To verify that an **actual** JSON looks exactly as you expect, you provide
+a **pattern** that looks just like the JSON document.
 
 Suppose you would like to verify this **actual** JSON
 
