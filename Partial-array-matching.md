@@ -23,7 +23,8 @@ in the array in your **pattern** JSON like this:
 ```
 
 If you only want to assert that the **actual** JSON is an array and you don't care about the entries 
-at all you can use a single element array containing the `"..."` wildcard entry as **pattern**:
+at all you can use a single element array containing the `"..."` wildcard entry in your **pattern**
+to match zero or more elements:
 
 ```json
 ["..."]
