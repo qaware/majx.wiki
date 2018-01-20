@@ -32,3 +32,4 @@ Considerations:
 
 To ignore multiple properties in objects have a look at [[Partial object matching|Partial-object-matching]].
 To ignore multiple elements in arrays have a look at [[Partial array matching|Partial-array-matching]].
+To provide expected values programmatically have a look at [[Programmatic expectations|Programmatic-expectations]].

@@ -52,7 +52,8 @@ Majx verifies that
     properties have a look at [[Partial object matching|Partial-object-matching]].
     * the array at `$.features` must have exactly 2 elements. The ordering of array elements is fixed. 
     E.g. `$.features[1]` must be `"satnav"` or the test will fail.
-    To allow additional entries have a look at [[Partial array matching|Partial-array-matching]].
+    To allow additional entries have a look at [[Partial array matching|Partial-array-matching]]. To 
+    provide expected values programmatically have a look at [[Programmatic expectations|Programmatic-expectations]].
 * all values have the expected types and contents
     * e.g. `$.engine.cylinders` must be of type `number` and have value `4`. If you just want to make sure that the property 
     is there and don't care about type and content of values see [[Ignoring values|Ignoring-values]].
