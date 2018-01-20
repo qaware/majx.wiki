@@ -27,8 +27,8 @@ To ignore a single value use the `"..."` wildcard value in your **pattern**:
 Considerations:
 
 * Although the type of the wildcard value `"..."` is string, any type is matched. E.g. the type of property
-`$.lastUpdated` could be changed to `object` in **actual** JSON and this test would not fail.
-* The `"..."` wildcard value also matches `null`.
+`$.lastUpdated` could change to `object` in **actual** JSON and this test would not fail.
+* The `"..."` wildcard value also matches value `null`.
 
 To ignore multiple properties in objects have a look at [[Partial object matching|Partial-object-matching]].
 To ignore multiple elements in arrays have a look at [[Partial array matching|Partial-array-matching]].
