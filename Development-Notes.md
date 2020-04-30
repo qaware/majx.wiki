@@ -51,8 +51,23 @@ To publish the jars and pom to the local maven repo run
 
 # Releases
 
-To release a new version run
+To release a new version do the following
 
+Switch to master branch
+
+```bash
+git checkout master
 ```
+
+Merge `develop` branch that contains the changes you want to release
+
+```bash
+git merge --ff-only develop
+git push
+```
+
+Perform release
+
+```bash
 ./gradlew release -PbintrayUsername={bintrayUsername} -PbintrayApiKey={bintrayApiKey}
 ```
