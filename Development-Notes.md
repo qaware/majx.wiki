@@ -48,3 +48,11 @@ To publish the jars and pom to the local maven repo run
 ```gradle
 ./gradlew publishMajxPublicationToMavenLocal
 ```
+
+# Releases
+
+To release a new version run
+
+```
+./gradlew release -PbintrayUsername={bintrayUsername} -PbintrayApiKey={bintrayApiKey}
+```
