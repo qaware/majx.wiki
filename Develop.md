@@ -25,8 +25,11 @@ This configuration adds the following tasks
 
 To add additional files to the distribution either
 
-- Place the file into `src/release/dist`. Contents of this dir are included
-  by default.
+- Place the file into `src/release/dist`. Contents of this dir are
+  included by default.
 - Add the files to the `distributions.release.contents` configuration in
   `build.gradle`
 
+:information_source: Without any configuration, only the files in
+`src/$release.name/dist` are added to the distribution. If this dir is
+empty, the dist archives will not be created at all.
