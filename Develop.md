@@ -41,7 +41,7 @@ empty, the dist archives will not be created at all.
 
 # Publishing
 
-## Installing the local maven repo
+## Installing to the local maven repo
 
 To publish the jars and pom to the local maven repo run
 
