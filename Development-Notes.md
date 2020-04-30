@@ -66,7 +66,8 @@ git merge --ff-only develop
 git push
 ```
 
-Perform release
+Perform release. The release task will prompt to confirm (or change) the
+release version and the next development version.
 
 ```bash
 ./gradlew release -PbintrayUsername={bintrayUsername} -PbintrayApiKey={bintrayApiKey}
