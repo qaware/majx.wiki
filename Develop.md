@@ -2,9 +2,14 @@
 
 ## Basics
 
-The gradle build makes use of the `distribution` plugin. We configure a
-custom distribution called `release` It is configured in the build
-script to include the files
+The gradle build makes use of the `distribution` plugin. We don't use
+the default `main` distribution. Instead, we configure a custom
+distribution called `release`.
+
+Per default a distribution contains the files in `src/$dist.name/dist`, in
+our case this is `src/release/dist`.
+
+In addition, we configure to include additional files in `build.gradle`:
 
 - All `*.jar` files from `build/libs`
 - The `README.md` file
