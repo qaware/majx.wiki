@@ -49,6 +49,16 @@ To publish the jars and pom to the local maven repo run
 ./gradlew publishMajxPublicationToMavenLocal
 ```
 
+## Inspecting the generated pom
+
+Run
+
+```shell
+./gradlew generatePomFileForMajxPublication
+```
+
+See file `build/publications/majx/pom-default.xml`
+
 # Releases
 
 ## Build, Tag and Bintray Upload
@@ -57,13 +67,13 @@ To release a new version do the following
 
 Switch to master branch
 
-```bash
+```shell
 git checkout master
 ```
 
 Merge `develop` branch that contains the changes you want to release
 
-```bash
+```shell
 git merge --ff-only develop
 git push
 ```
@@ -71,7 +81,7 @@ git push
 Perform release. The release task will prompt to confirm (or change) the
 release version and the next development version.
 
-```bash
+```shell
 ./gradlew release -PbintrayUsername={bintrayUsername} -PbintrayApiKey={bintrayApiKey}
 ```
 
