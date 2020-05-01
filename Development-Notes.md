@@ -51,6 +51,8 @@ To publish the jars and pom to the local maven repo run
 
 # Releases
 
+## Build, Tag and Bintray Upload
+
 To release a new version do the following
 
 Switch to master branch
@@ -72,3 +74,28 @@ release version and the next development version.
 ```bash
 ./gradlew release -PbintrayUsername={bintrayUsername} -PbintrayApiKey={bintrayApiKey}
 ```
+
+This task will:
+
+- perform several checks (see [gradle-release plugin](https://github.com/researchgate/gradle-release#introduction)
+and `release` section in `build.gradle` for effective config)
+- unsnapshot the version / set the release version
+- tag the commit
+- update the version number in the README by running task `updateVersionInReadme`
+- set the next development (SNAPSHOT) version
+- push the new commits
+- upload the new release to bintray
+
+## Attaching the released files to the GitHub release
+
+You don't have to upload the archives manually.
+
+When the tagged commit is built by travis, it will upload the distribution
+archives and attach them to the new github release automatically. For
+this it uses an encrypted OAuth token issued by me (clboettcher).
+See `deploy` section in `.travis.yml`.
+
+## Syncing the artifacts from bintray to maven central
+
+The sync happens manually on a per release basis. It needs to be triggered
+by an admin of [qaware-oss](https://bintray.com/qaware-oss).
