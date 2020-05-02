@@ -90,8 +90,9 @@ This task will:
 - perform several checks (see [gradle-release plugin](https://github.com/researchgate/gradle-release#introduction)
 and `release` section in `build.gradle` for effective config)
 - unsnapshot the version / set the release version
-- tag the commit
 - update the version number in the README by running task `updateVersionInReadme`
+- tag the release
+- build
 - set the next development (SNAPSHOT) version
 - push the new commits
 - upload the new release to bintray
