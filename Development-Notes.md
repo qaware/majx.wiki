@@ -1,6 +1,6 @@
-[TOC]: #
+[TOC levels=1-3]: # "#### Table of Contents"
 
-# Table of Contents
+#### Table of Contents
 - [Distributions](#distributions)
   - [Basics](#basics)
   - [Tasks](#tasks)
@@ -16,10 +16,9 @@
   - [Add license headers](#add-license-headers)
   - [Validate license headers](#validate-license-headers)
 
+# Distributions
 
-## Distributions
-
-### Basics
+## Basics
 
 The gradle build makes use of the `distribution` plugin. We don't use
 the default `main` distribution. Instead, we configure a custom
@@ -34,7 +33,7 @@ In addition, we configure to include additional files in `build.gradle`:
 - The `README.md` file
 - The `LICENSE` file
 
-### Tasks
+## Tasks
 
 This configuration adds the following tasks
 
@@ -45,7 +44,7 @@ This configuration adds the following tasks
 | `releaseDistZip`      | Build the release dist zip file in `build/distributions`                                     |
 | `assembleReleaseDist` | Build the release tar and zip files by invoking the tasks `releaseDistTar`, `releaseDistZip` |
 
-### Adding files to the distribution
+## Adding files to the distribution
 
 To add additional files to the distribution either
 
@@ -58,9 +57,9 @@ To add additional files to the distribution either
 `src/$release.name/dist` are added to the distribution. If this dir is
 empty, the dist archives will not be created at all.
 
-## Publishing
+# Publishing
 
-### Installing to the local maven repo
+## Installing to the local maven repo
 
 To publish the jars and pom to the local maven repo run
 
@@ -68,7 +67,7 @@ To publish the jars and pom to the local maven repo run
 ./gradlew publishMajxPublicationToMavenLocal
 ```
 
-### Inspecting the generated pom
+## Inspecting the generated pom
 
 Run
 
@@ -78,9 +77,9 @@ Run
 
 See file `build/publications/majx/pom-default.xml`
 
-## Releases
+# Releases
 
-### Build, Tag and Bintray Upload
+## Build, Tag and Bintray Upload
 
 To release a new version do the following
 
@@ -118,7 +117,7 @@ This task will:
 - push the new commits
 - upload the new release to bintray
 
-### Attaching the released files to the GitHub release
+## Attaching the released files to the GitHub release
 
 You don't have to upload the archives manually.
 
@@ -127,14 +126,14 @@ distribution archives and attach them to the new github release
 automatically. For this it uses an encrypted OAuth token issued by me
 (clboettcher). See `deploy` section in `.travis.yml`.
 
-### Syncing the artifacts from bintray to maven central
+## Syncing the artifacts from bintray to maven central
 
 The sync happens manually on a per release basis. It needs to be
 triggered by an admin of [qaware-oss](https://bintray.com/qaware-oss).
 
-## License Headers
+# License Headers
 
-### Add license headers
+## Add license headers
 
 If the build fails with an exception like the following a license header  
 is missing:
@@ -162,7 +161,7 @@ Output should look like this:
 Updating license header in: src/main/kotlin/de/qaware/majx/MatcherConfig.kt
 ```
 
-### Validate license headers
+## Validate license headers
 
 To validate that license headers are in place and contain the correc
 text run:
