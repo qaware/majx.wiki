@@ -157,7 +157,7 @@ To add missing license headers run
 Output should look like this:
 
 ```shell
-❯ ./gradlew licenseFormat
+./gradlew licenseFormat
 Updating license header in: src/main/kotlin/de/qaware/majx/MatcherConfig.kt
 ```
 
@@ -173,7 +173,7 @@ text run:
 In case of an error, the output looks like
 
 ```shell
-❯ ./gradlew license
+./gradlew license
 Missing header in: src/main/kotlin/de/qaware/majx/JsonMatcher.kt
 > Task :licenseMain FAILED
 ```
