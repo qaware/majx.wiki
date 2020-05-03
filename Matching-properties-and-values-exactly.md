@@ -146,7 +146,7 @@ methods on `Majx` or the `matchesJsonAnyArrayOrder` hamcrest matcher.
  in the actual json. If only a subset of arrays should be matched in any
  order use a combination of the methods using wildcards:
 
-**actual** JSON:
+The **actual** JSON is:
 
 ```json
 {
@@ -155,9 +155,8 @@ methods on `Majx` or the `matchesJsonAnyArrayOrder` hamcrest matcher.
 }
 ```
 
-First test using `assertJsonMatches` matching the fixed arrays only:
-
-**pattern** JSON
+First test using `assertJsonMatches` matching the fixed arrays  
+only with **pattern** JSON:
 
 ```json
 {
@@ -166,9 +165,8 @@ First test using `assertJsonMatches` matching the fixed arrays only:
 }
 ```
 
-Second test using `assertJsonMatchesAnyArrayOrder` matching the random arrays only:
-
-**pattern** JSON
+Second test using `assertJsonMatchesAnyArrayOrder` matching the random arrays  
+only with **pattern** JSON:
 
 ```json
 {
