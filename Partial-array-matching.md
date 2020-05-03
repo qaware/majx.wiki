@@ -32,31 +32,7 @@ to match zero or more elements:
  
 See also [[Ignoring values|Ignoring-values]].
 
-# Fixed Array Ordering
+# Fixed vs. Random Array Ordering
 
-Please note that the test fails if the `"red"` element is not the first array element in 
-the **actual** JSON since array ordering is fixed. This **actual** JSON would not match 
-the pattern and cause an `AssertionError`:
-
-```json
-[ "green", "blue", "red" ]
-```
-
-The output would look like:
-```
-java.lang.AssertionError: Error at location $[0]: Value does not match
-Expected: is "red"
-     but: was "green".
-
---------------------------------------------------------------------------------------------
-Actual JSON
---------------------------------------------------------------------------------------------
-[ "green", "blue", "red" ]
-
---------------------------------------------------------------------------------------------
-Pattern
---------------------------------------------------------------------------------------------
-[ "red", "..." ]
-
-```
-Random array ordering is not supported at the moment.
+Per default array ordering is fixed. To match any array orders see
+[Fixed vs. Random Array Ordering](Matching-properties-and-values-exactly#fixed-vs-random-array-ordering).

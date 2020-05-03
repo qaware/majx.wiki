@@ -111,3 +111,68 @@ Pattern
   "features" : [ "air con", "satnav" ]
 }
 ```
+
+# Fixed vs. Random Array Ordering
+
+Lets have a closer look at the array at location `$.features`.
+
+Per default array ordering is fixed. The test fails if the `"air con"` element is not the first array element in
+the **actual** JSON:
+
+```json
+[ "satnav", "air con" ]
+```
+
+The output would look like:
+```
+java.lang.AssertionError: Error at location $.features[0]: Value does not match
+Expected: is "air con"
+     but: was "satnav".
+(...)
+```
+
+To ignore array ordering use the `assertJsonMatchesAnyArrayOrder`  
+methods on `Majx` or the `matchesJsonAnyArrayOrder` hamcrest matcher.
+
+ ```
+ import static de.qaware.majx.Majx.assertJsonMatchesAnyArrayOrder;
+ import static de.qaware.majx.hamcrest.IsMatchingJsonAnyArrayOrder.matchesJsonAnyArrayOrder;
+ 
+ assertJsonMatchesAnyArrayOrder(pattern, actual);
+ assertThat(actual, matchesJsonAnyArrayOrder(pattern);
+ ```
+
+ Note, that this methods will ignore array ordering for *all* arrays contained
+ in the actual json. If only a subset of arrays should be matched in any
+ order use a combination of the methods using wildcards:
+
+**actual** JSON:
+
+```json
+{
+  "fixed" : ["this", "should", "be", "fixed"],
+  "random": ["is", "any", "order", "ok"]
+}
+```
+
+First test using `assertJsonMatches` matching the fixed arrays only:
+
+**pattern** JSON
+
+```json
+{
+  "fixed": ["this", "should", "be", "fixed"],
+  "random": ["..."]
+}
+```
+
+Second test using `assertJsonMatchesAnyArrayOrder` matching the random arrays only:
+
+**pattern** JSON
+
+```json
+{
+  "fixed": ["..."],
+  "random": ["any", "order", "is", "ok"]
+}
+```
