@@ -1,3 +1,17 @@
+[TOC]:#
+
+# Table of Contents
+- [Basics](#basics)
+- [Tasks](#tasks)
+- [Adding files to the distribution](#adding-files-to-the-distribution)
+- [Installing to the local maven repo](#installing-to-the-local-maven-repo)
+- [Inspecting the generated pom](#inspecting-the-generated-pom)
+- [Build, Tag and Bintray Upload](#build-tag-and-bintray-upload)
+- [Attaching the released files to the GitHub release](#attaching-the-released-files-to-the-github-release)
+- [Syncing the artifacts from bintray to maven central](#syncing-the-artifacts-from-bintray-to-maven-central)
+- [Add license headers](#add-license-headers)
+- [Validate license headers](#validate-license-headers)
+
 # Distributions
 
 ## Basics
