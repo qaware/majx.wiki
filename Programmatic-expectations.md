@@ -1,3 +1,15 @@
+[TOC levels=1-3]: # "#### Table of Contents"
+
+#### Table of Contents
+- [Introduction](#introduction)
+- [Writing the pattern](#writing-the-pattern)
+- [Creating the Mustache Scope](#creating-the-mustache-scope)
+  - [Example for `Map<String,String>`](#example-for-mapstringstring)
+  - [Example for POJO](#example-for-pojo)
+- [Missing placeholder value](#missing-placeholder-value)
+
+# Introduction
+
 Suppose you wish to verify this **actual** JSON:
 
 ```json
