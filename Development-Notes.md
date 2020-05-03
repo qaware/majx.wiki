@@ -110,3 +110,50 @@ See `deploy` section in `.travis.yml`.
 
 The sync happens manually on a per release basis. It needs to be triggered
 by an admin of [qaware-oss](https://bintray.com/qaware-oss).
+
+# License Headers
+
+## Add license headers
+
+If the build fails with an exception like the following a license header  
+is missing:
+
+```shell
+> Task :licenseMain FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':licenseMain'.
+> License violations were found: /home/cb/Projekte/majx/majx/src/main/kotlin/de/qaware/majx/MatcherConfig.kt}
+```
+
+To add missing license headers run
+
+```shell
+./gradlew licenseFormat
+```
+
+Output should look like this:
+
+```shell
+❯ ./gradlew licenseFormat
+Updating license header in: src/main/kotlin/de/qaware/majx/MatcherConfig.kt
+```
+
+## Validate license headers
+
+To validate that license headers are in place and contain the correc
+text run:
+
+```shell
+./gradlew license
+```
+
+In case of an error, the output looks like
+
+```shell
+❯ ./gradlew license
+Missing header in: src/main/kotlin/de/qaware/majx/JsonMatcher.kt
+> Task :licenseMain FAILED
+```
