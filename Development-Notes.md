@@ -177,3 +177,4 @@ In case of an error, the output looks like
 Missing header in: src/main/kotlin/de/qaware/majx/JsonMatcher.kt
 > Task :licenseMain FAILED
 ```
+
