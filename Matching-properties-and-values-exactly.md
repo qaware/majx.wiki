@@ -1,3 +1,12 @@
+[TOC levels=1-3]: # "#### Table of Contents"
+
+#### Table of Contents
+- [Matching properties and values exactly](#matching-properties-and-values-exactly)
+- [Assertion Error Output](#assertion-error-output)
+- [Fixed vs. Random Array Ordering](#fixed-vs-random-array-ordering)
+
+# Matching properties and values exactly
+
 To verify that an **actual** JSON looks exactly as you expect, you provide
 a **pattern** that looks just like the JSON document.
 
