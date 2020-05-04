@@ -10,7 +10,7 @@
   - [Inspecting the generated pom](#inspecting-the-generated-pom)
 - [Releases](#releases)
   - [Build, Tag and Bintray Upload](#build-tag-and-bintray-upload)
-  - [Attaching the released files to the GitHub release](#attaching-the-released-files-to-the-github-release)
+  - [Creating the GitHub release and attaching the distribution](#creating-the-github-release-and-attaching-the-distribution)
   - [Syncing the artifacts from bintray to maven central](#syncing-the-artifacts-from-bintray-to-maven-central)
 - [License Headers](#license-headers)
   - [Add license headers](#add-license-headers)
@@ -117,14 +117,18 @@ This task will:
 - push the new commits
 - upload the new release to bintray
 
-## Attaching the released files to the GitHub release
+## Creating the GitHub release and attaching the distribution
 
-You don't have to upload the archives manually.
+You don't have to create the release or upload the archives manually.
 
-When the tagged commit is built by travis, it will upload the
-distribution archives and attach them to the new github release
-automatically. For this it uses an encrypted OAuth token issued by me
-(clboettcher). See `deploy` section in `.travis.yml`.
+When the tagged commit is built by travis, it will create the release
+based on the tag and upload the distribution archives and attach them to
+the new github release automatically. For this it uses an encrypted
+OAuth token issued by me (clboettcher). See `deploy` section in
+`.travis.yml`.
+
+Just wait until the build is finished. Then you can edit the release
+description.
 
 ## Syncing the artifacts from bintray to maven central
 
